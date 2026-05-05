@@ -1,4 +1,4 @@
-# Crop Yield Prediction 🌾
+# Crop Yield Prediction
 
 A Machine Learning project that predicts agricultural crop yields based on environmental and geographical features using a LightGBM regressor pipeline.
 
