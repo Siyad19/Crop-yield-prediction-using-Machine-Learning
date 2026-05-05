@@ -1,0 +1,377 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+
+:root {
+    --primary: #456b27;      /* The dark forest green for buttons/highlights */
+    --primary-light: #77a956; /* The lighter green for badges and slider tracks */
+    --primary-bg: #eaf3e5;    /* Very light green for badge backgrounds */
+    --bg-color: #f6f5f0;      /* The off-white/beige background */
+    --surface: #ffffff;
+    --border: #e2e2e2;
+    --text-main: #2c3e2d;     /* Very dark green/grey for text */
+    --text-muted: #757d76;
+    --text-light: #a3aba4;
+    --danger: #d9534f;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    line-height: 1.5;
+}
+
+.container {
+    width: 100%;
+    max-width: 760px;
+}
+
+/* --- HEADER --- */
+header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--primary-bg);
+    color: var(--primary-light);
+    padding: 0.35rem 1rem;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+}
+
+.badge .dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--primary-light);
+    border-radius: 50%;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.75rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 0.75rem;
+}
+
+h1 .highlight {
+    color: var(--primary);
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    max-width: 480px;
+    margin: 0 auto 2rem;
+}
+
+/* A simpler, cleaner decorative element instead of the messy SVG */
+.grass-decoration {
+    height: 40px;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 35px,
+        var(--primary-light) 35px,
+        var(--primary-light) 40px
+    );
+    opacity: 0.2;
+    border-radius: 20px 20px 0 0;
+    clip-path: polygon(0 100%, 5% 40%, 10% 100%, 15% 60%, 20% 100%, 25% 20%, 30% 100%, 35% 50%, 40% 100%, 45% 30%, 50% 100%, 55% 10%, 60% 100%, 65% 40%, 70% 100%, 75% 20%, 80% 100%, 85% 60%, 90% 100%, 95% 30%, 100% 100%);
+    background-color: var(--primary-light);
+}
+
+/* --- CARD & FORM --- */
+.card {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 2.5rem 3rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03), 0 2px 10px rgba(0, 0, 0, 0.02);
+}
+
+.section-divider {
+    display: flex;
+    align-items: center;
+    margin: 2rem 0 1.5rem;
+}
+
+.section-divider:first-child {
+    margin-top: 0;
+}
+
+.divider-text {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--primary-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-right: 1rem;
+}
+
+.divider-line {
+    flex-grow: 1;
+    height: 1px;
+    background-color: var(--border);
+}
+
+/* Grid Layouts */
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 1.5rem;
+}
+
+.form-grid-2 .full-width {
+    grid-column: 1 / -1;
+}
+
+/* Inputs & Labels */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.required {
+    color: var(--danger);
+    margin-left: 2px;
+}
+
+select, input[type="number"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.95rem;
+    width: 100%;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.01);
+}
+
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23757d76'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem;
+    padding-right: 2.5rem;
+    cursor: pointer;
+}
+
+select:focus, input[type="number"]:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px var(--primary-bg);
+}
+
+/* Sliders */
+.slider-group {
+    margin-bottom: 1.5rem;
+}
+
+.slider-group > label {
+    display: block;
+    margin-bottom: 0.75rem;
+}
+
+.slider-control {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+/* Native Range Slider Styling */
+input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    background: transparent;
+}
+
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    cursor: pointer;
+    margin-top: -6px; /* You need to specify a margin in Chrome, but in Firefox and IE it is automatic */
+    box-shadow: 0 0 0 4px var(--surface), 0 0 0 5px var(--primary-light);
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 4px;
+    cursor: pointer;
+    background: var(--text-main); /* Dark gray track */
+    border-radius: 2px;
+}
+
+input[type=range]:focus {
+    outline: none;
+}
+
+.slider-control input[type="number"] {
+    width: 100px;
+    text-align: center;
+    padding: 0.5rem;
+}
+
+.range-labels {
+    font-size: 0.7rem;
+    color: var(--text-light);
+    margin-top: 0.5rem;
+}
+
+/* Submit Button */
+.submit-btn {
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 2rem;
+    box-shadow: 0 4px 12px rgba(69, 107, 39, 0.2);
+}
+
+.submit-btn:hover {
+    background-color: #385a1e;
+    box-shadow: 0 6px 16px rgba(69, 107, 39, 0.3);
+    transform: translateY(-1px);
+}
+
+.btn-text {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Loader */
+.loader {
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Results Overlay inside the card */
+.result-card {
+    text-align: center;
+    padding: 1rem;
+}
+
+.result-card h2 {
+    color: var(--text-main);
+    margin-bottom: 1rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+}
+
+.yield-value {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+#yield-amount {
+    font-size: 3.5rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.unit {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+}
+
+.result-desc {
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+}
+
+.reset-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 0.6rem 1.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.reset-btn:hover {
+    background: var(--bg-color);
+    border-color: var(--text-light);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .card {
+        padding: 2rem 1.5rem;
+    }
+    .form-grid-2 {
+        grid-template-columns: 1fr;
+    }
+    .slider-control {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+    .slider-control input[type="number"] {
+        width: 100%;
+    }
+    h1 {
+        font-size: 2.25rem;
+    }
+}
